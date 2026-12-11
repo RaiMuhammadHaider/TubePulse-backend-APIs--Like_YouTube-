@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 import {Tweet} from '../models/tweet.model.js';
 import {User} from '../models/user.model.js';
-import { apiResponse } from "../utils/apiResponse";
-import { apiError } from "../utils/apiError";
+import { apiResponse } from "../utils/apiResponse.js";
+import { apiError } from "../utils/apiError.js";
 import {asyncHandler} from "../utils/asyncHandler.js";
 import ObjectId from "mongoose/lib/types/objectid.js";
 

@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
-import { Subscription } from "../models/subscription.model";
-import { User } from "../models/user.model";
-import { apiResponse } from "../utils/apiResponse";
-import { apiError } from "../utils/apiError";
-import { asyncHandler } from "../utils/asyncHandler";
+import { Subscription } from "../models/subscription.model.js";
+import { User } from "../models/user.model.js";
+import { apiResponse } from "../utils/apiResponse.js";
+import { apiError } from "../utils/apiError.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
 import { ObjectId } from "mongodb";
 
 const getSubscribedChannels = asyncHandler(async (req, res) => {

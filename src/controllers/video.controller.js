@@ -2,8 +2,9 @@ import mongoose from "mongoose";
 import {Video} from "../models/video.model.js";
 import { apiError } from "../utils/apiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
-import { apiresponse } from "../utils/apiResponse.js";
+import { apiResponse } from "../utils/apiResponse.js";
 import { uploadOnCloudinary } from "../utils/cloudinary.js";
+// import mongoose from "mongoose";
 
 
 
@@ -80,7 +81,7 @@ const getAllVideos = asyncHandler(async (req, res) => {
 
     return res
         .status(200)
-        .json(new apiresponse(200, videos, "Videos fetched successfully"));
+        .json(new apiResponse(200, videos, "Videos fetched successfully"));
 });
 
 
@@ -89,10 +90,10 @@ const publishAVideo = asyncHandler(async (req, res) => {
 
     // 1. Validate text inputs
     if (!title || !title.trim()) {
-        return res.status(400).json(new apiresponse(400, null, "Title is required"));
+        return res.status(400).json(new apiResponse(400, null, "Title is required"));
     }
     if (!description || !description.trim()) {
-        return res.status(400).json(new apiresponse(400, null, "Description is required"));
+        return res.status(400).json(new apiResponse(400, null, "Description is required"));
     }
 
     // 2. Extract file paths from req.files (populated by Multer)
@@ -101,11 +102,11 @@ const publishAVideo = asyncHandler(async (req, res) => {
     const thumbnailLocalPath = req.files?.thumbnail?.[0]?.path;
 
     if (!videoLocalPath) {
-        return res.status(400).json(new apiresponse(400, null, "Video file is required"));
+        return res.status(400).json(new apiResponse(400, null, "Video file is required"));
     }
 
     if (!thumbnailLocalPath) {
-        return res.status(400).json(new apiresponse(400, null, "Thumbnail file is required"));
+        return res.status(400).json(new apiResponse(400, null, "Thumbnail file is required"));
     }
 
     // 3. Upload files to a cloud service (e.g., Cloudinary, AWS S3)
@@ -114,10 +115,10 @@ const publishAVideo = asyncHandler(async (req, res) => {
     const thumbnailUploadResponse = await uploadOnCloudinary(thumbnailLocalPath);
 
     if (!videoUploadResponse || !videoUploadResponse.url) {
-        return res.status(500).json(new apiresponse(500, null, "Failed to upload video file to cloud"));
+        return res.status(500).json(new apiResponse(500, null, "Failed to upload video file to cloud"));
     }
     if (!thumbnailUploadResponse || !thumbnailUploadResponse.url) {
-        return res.status(500).json(new apiresponse(500, null, "Failed to upload thumbnail to cloud"));
+        return res.status(500).json(new apiResponse(500, null, "Failed to upload thumbnail to cloud"));
     }
 
     // 4. Create the video document in the database
@@ -133,12 +134,12 @@ const publishAVideo = asyncHandler(async (req, res) => {
 
     // 5. Check if the video was actually created and return response
     if (!video) {
-        return res.status(500).json(new apiresponse(500, null, "Failed to publish video due to database error"));
+        return res.status(500).json(new apiResponse(500, null, "Failed to publish video due to database error"));
     }
 
     return res
         .status(201)
-        .json(new apiresponse(201, video, "Video published successfully"));
+        .json(new apiResponse(201, video, "Video published successfully"));
 });
 
 
@@ -147,7 +148,7 @@ const getVideoById = asyncHandler(async (req, res) => {
 
     // 1. Validate the videoId format
     if (!mongoose.Types.ObjectId.isValid(videoId)) {
-        return res.status(400).json(new apiresponse(400, null, "Invalid video ID format"));
+        return res.status(400).json(new apiResponse(400, null, "Invalid video ID format"));
     }
 
     // 2. Fetch the video and join the owner details
@@ -190,13 +191,13 @@ const getVideoById = asyncHandler(async (req, res) => {
     // 3. Check if video exists
     // Aggregation returns an array. If length is 0, no video matched the ID.
     if (!video || video.length === 0) {
-        return res.status(404).json(new apiresponse(404, null, "Video not found"));
+        return res.status(404).json(new apiResponse(404, null, "Video not found"));
     }
 
     // 4. Return the first item in the array
     return res
         .status(200)
-        .json(new apiresponse(200, video[0], "Video fetched successfully"));
+        .json(new apiResponse(200, video[0], "Video fetched successfully"));
 });
 
 // import { uploadOnCloudinary, deleteFromCloudinary } from "../utils/cloudinary.js"; 
@@ -207,20 +208,20 @@ const updateVideoById = asyncHandler(async (req, res) => {
 
     // 1. Validate the videoId format
     if (!mongoose.Types.ObjectId.isValid(videoId)) {
-        return res.status(400).json(new apiresponse(400, null, "Invalid video ID format"));
+        return res.status(400).json(new apiResponse(400, null, "Invalid video ID format"));
     }
 
     // 2. Fetch the video first to verify it exists and check ownership
     const video = await Video.findById(videoId);
 
     if (!video) {
-        return res.status(404).json(new apiresponse(404, null, "Video not found"));
+        return res.status(404).json(new apiResponse(404, null, "Video not found"));
     }
 
     // 3. Security Check: Ensure the logged-in user is the owner of the video
     // Assuming your auth middleware attaches the logged-in user to req.user
     if (video.owner.toString() !== req.user._id.toString()) {
-        return res.status(403).json(new apiresponse(403, null, "You do not have permission to update this video"));
+        return res.status(403).json(new apiResponse(403, null, "You do not have permission to update this video"));
     }
 
     // 4. Handle Thumbnail Update (if the user uploaded a new one)
@@ -231,7 +232,7 @@ const updateVideoById = asyncHandler(async (req, res) => {
     if (thumbnailLocalPath) {
         const uploadResponse = await uploadOnCloudinary(thumbnailLocalPath);
         if (!uploadResponse || !uploadResponse.url) {
-            return res.status(500).json(new apiresponse(500, null, "Failed to upload new thumbnail"));
+            return res.status(500).json(new apiResponse(500, null, "Failed to upload new thumbnail"));
         }
         newThumbnailUrl = uploadResponse.url;
 
@@ -255,7 +256,7 @@ const updateVideoById = asyncHandler(async (req, res) => {
 
     return res
         .status(200)
-        .json(new apiresponse(200, updatedVideo, "Video updated successfully"));
+        .json(new apiResponse(200, updatedVideo, "Video updated successfully"));
 });
 
 
@@ -264,19 +265,19 @@ const togglePublishStatus = asyncHandler(async (req, res) => {
 
     // 1. Validate the videoId format
     if (!mongoose.Types.ObjectId.isValid(videoId)) {
-        return res.status(400).json(new apiresponse(400, null, "Invalid video ID format"));
+        return res.status(400).json(new apiResponse(400, null, "Invalid video ID format"));
     }
 
     // 2. Find the video in the database
     const video = await Video.findById(videoId);
 
     if (!video) {
-        return res.status(404).json(new apiresponse(404, null, "Video not found"));
+        return res.status(404).json(new apiResponse(404, null, "Video not found"));
     }
 
     // 3. Security Check: Ensure the logged-in user is the actual owner
     if (video.owner.toString() !== req.user._id.toString()) {
-        return res.status(403).json(new apiresponse(403, null, "You do not have permission to toggle the publish status of this video"));
+        return res.status(403).json(new apiResponse(403, null, "You do not have permission to toggle the publish status of this video"));
     }
 
     // 4. Toggle the boolean value
@@ -289,15 +290,13 @@ const togglePublishStatus = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new apiresponse(
+            new apiResponse(
                 200, 
                 { isPunlished: video.isPunlished }, 
                 `Video is now ${video.isPunlished ? "published" : "hidden"}`
             )
         );
 });
-import mongoose from "mongoose";
-import { Video } from "../models/video.model.js";
 // import { deleteFromCloudinary } from "../utils/cloudinary.js"; 
 
 const deleteVideo = asyncHandler(async (req, res) => {
@@ -305,19 +304,19 @@ const deleteVideo = asyncHandler(async (req, res) => {
 
     // 1. Validate the videoId format
     if (!mongoose.Types.ObjectId.isValid(videoId)) {
-        return res.status(400).json(new apiresponse(400, null, "Invalid video ID format"));
+        return res.status(400).json(new apiResponse(400, null, "Invalid video ID format"));
     }
 
     // 2. Find the video in the database
     const video = await Video.findById(videoId);
 
     if (!video) {
-        return res.status(404).json(new apiresponse(404, null, "Video not found"));
+        return res.status(404).json(new apiResponse(404, null, "Video not found"));
     }
 
     // 3. Security Check: Ensure the logged-in user is the actual owner
     if (video.owner.toString() !== req.user._id.toString()) {
-        return res.status(403).json(new apiresponse(403, null, "You do not have permission to delete this video"));
+        return res.status(403).json(new apiResponse(403, null, "You do not have permission to delete this video"));
     }
 
     // 4. Delete files from Cloudinary (or your cloud storage)
@@ -335,5 +334,5 @@ const deleteVideo = asyncHandler(async (req, res) => {
 
     return res
         .status(200)
-        .json(new apiresponse(200, {}, "Video deleted successfully"));
+        .json(new apiResponse(200, {}, "Video deleted successfully"));
 });
