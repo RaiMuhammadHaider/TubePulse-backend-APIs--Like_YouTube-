@@ -6,7 +6,7 @@ import { apiError } from "../utils/apiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ObjectId } from "mongodb";
 
-const getSubscribedChannels = asyncHandler(async (req, res) => {
+export const getSubscribedChannels = asyncHandler(async (req, res) => {
     const { id } = req.params; // This is the ID of the subscriber (the user whose list we are fetching)
 
     // 1. Validate the user ID format
@@ -60,7 +60,7 @@ const getSubscribedChannels = asyncHandler(async (req, res) => {
             )
         );
 });
-const toggleSubscription = asyncHandler(async (req, res) => {
+export const toggleSubscription = asyncHandler(async (req, res) => {
     const { id: channelId } = req.params;
     const subscriberId = req.user._id;
 
@@ -104,7 +104,7 @@ const toggleSubscription = asyncHandler(async (req, res) => {
     }
 });
 
-const getUserChannelSubscribers = asyncHandler(async (req, res) => {
+export const getUserChannelSubscribers = asyncHandler(async (req, res) => {
     const { id: channelId } = req.params; // This is the ID of the channel being viewed
 
     // 1. Validate the channel ID format

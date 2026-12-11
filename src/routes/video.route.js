@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { verifyJwt } from "../middlewares/auth.middleware.js";
-import { deleteVideo , getAllVideos , getVideoById , updateVideoById , publishAVideo , togglePublishVideo} from "../controllers/video.controller.js";
+import { deleteVideo , getAllVideos , getVideoById , updateVideoById , publishAVideo , togglePublishStatus} from "../controllers/video.controller.js";
 import { upload } from "../middlewares/multer.middleware.js";
 const router = Router();
 router.use(verifyJwt); // Apply JWT verification middleware to all routes in this router
@@ -26,6 +26,6 @@ router.route("/:videoId").get(getVideoById).put(upload.fields([
     }
 ] ), updateVideoById).delete(deleteVideo);
 
-router.route("/:videoId/publish").patch(togglePublishVideo);
+router.route("/:videoId/publish").patch(togglePublishStatus);
 export default router;
 

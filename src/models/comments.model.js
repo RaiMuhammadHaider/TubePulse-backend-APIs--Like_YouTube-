@@ -22,4 +22,4 @@ owner : {
 
 
 commentsSchema.plugin(mongooseAggregatePaginate);
-export const Comments = mongoose.model("Commenrs",videoSchema);
+export const Comments = mongoose.model("Comments",commentsSchema);

@@ -6,7 +6,7 @@ import { apiError } from "../utils/apiError.js";
 import {asyncHandler} from "../utils/asyncHandler.js";
 import ObjectId from "mongoose/lib/types/objectid.js";
 
-const createTweet = asyncHandler(async (req, res) => {
+export const createTweet = asyncHandler(async (req, res) => {
     const { content } = req.body;
 
     // 1. Validate the content
@@ -32,7 +32,7 @@ const createTweet = asyncHandler(async (req, res) => {
         .json(new apiResponse(201, tweet, "Tweet created successfully"));
 });
 
-const getUserTweet = asyncHandler(async (req, res) => {
+export const getUserTweet = asyncHandler(async (req, res) => {
     const { userId } = req.params;
 
     // 1. Validate the userId format
@@ -86,7 +86,7 @@ const getUserTweet = asyncHandler(async (req, res) => {
         .json(new apiResponse(200, tweets, "User tweets fetched successfully"));
 });
 
-const updateTweet = asyncHandler(async (req, res) => {
+export const updateTweet = asyncHandler(async (req, res) => {
     const { id } = req.params; // This is the tweet ID from the URL
     const { content } = req.body;
 
@@ -121,7 +121,7 @@ const updateTweet = asyncHandler(async (req, res) => {
         .status(200)
         .json(new apiResponse(200, updatedTweet, "Tweet updated successfully"));
 });
-const deleteTweet = asyncHandler(async (req, res) => {
+export const deleteTweet = asyncHandler(async (req, res) => {
     const { id } = req.params; // This is the tweet ID from the URL
 
     // 1. Validate the tweet ID format

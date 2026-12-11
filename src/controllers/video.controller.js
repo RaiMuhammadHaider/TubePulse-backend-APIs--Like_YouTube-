@@ -8,7 +8,7 @@ import { uploadOnCloudinary } from "../utils/cloudinary.js";
 
 
 
-const getAllVideos = asyncHandler(async (req, res) => {
+export const getAllVideos = asyncHandler(async (req, res) => {
     const { page = 1, limit = 10, query, sortBy = "createdAt", sortType = "desc", userId } = req.query;
 
     // 1. Build the match condition
@@ -85,7 +85,7 @@ const getAllVideos = asyncHandler(async (req, res) => {
 });
 
 
-const publishAVideo = asyncHandler(async (req, res) => {
+export const publishAVideo = asyncHandler(async (req, res) => {
     const { title, description } = req.body;
 
     // 1. Validate text inputs
@@ -143,7 +143,7 @@ const publishAVideo = asyncHandler(async (req, res) => {
 });
 
 
-const getVideoById = asyncHandler(async (req, res) => {
+export const getVideoById = asyncHandler(async (req, res) => {
     const { videoId } = req.params;
 
     // 1. Validate the videoId format
@@ -202,7 +202,7 @@ const getVideoById = asyncHandler(async (req, res) => {
 
 // import { uploadOnCloudinary, deleteFromCloudinary } from "../utils/cloudinary.js"; 
 
-const updateVideoById = asyncHandler(async (req, res) => {
+export const updateVideoById = asyncHandler(async (req, res) => {
     const { videoId } = req.params;
     const { title, description } = req.body;
 
@@ -260,7 +260,7 @@ const updateVideoById = asyncHandler(async (req, res) => {
 });
 
 
-const togglePublishStatus = asyncHandler(async (req, res) => {
+export const togglePublishStatus = asyncHandler(async (req, res) => {
     const { videoId } = req.params;
 
     // 1. Validate the videoId format
@@ -299,7 +299,7 @@ const togglePublishStatus = asyncHandler(async (req, res) => {
 });
 // import { deleteFromCloudinary } from "../utils/cloudinary.js"; 
 
-const deleteVideo = asyncHandler(async (req, res) => {
+export const deleteVideo = asyncHandler(async (req, res) => {
     const { videoId } = req.params;
 
     // 1. Validate the videoId format
